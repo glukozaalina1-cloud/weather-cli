@@ -61,7 +61,9 @@ def build_transformers(args: argparse.Namespace) -> list[Transformer]:
         transformers.append(create_pressure_normalizer(args.reference))
     write_log(f"Подготовлено преобразователей: {len(transformers)}")
     if not transformers:
-        message = "Преобразователи не заданы: данные возвращаются без изменений"
+        message = (
+            "Преобразователи не заданы: данные возвращаются без изменений"
+        )
         print(f"Предупреждение: {message}")
         write_log(message, "WARNING")
     return transformers

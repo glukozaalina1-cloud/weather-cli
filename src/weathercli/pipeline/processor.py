@@ -19,7 +19,7 @@ class WeatherPipeline:
         self._on_step = on_step
 
     def process(self, data: WeatherData) -> WeatherData:
-        """Возвращает результат последовательного применения преобразователей."""
+        """Применяет преобразователи последовательно и возвращает результат."""
         current = data
         for transformer in self._transformers:
             current = transformer(current)
