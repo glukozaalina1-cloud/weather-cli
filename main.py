@@ -1,0 +1,132 @@
+"""Консольная обработка показаний метеостанции, Closure_4."""
+
+import argparse
+import math
+from pathlib import Path
+import sys
+
+from weathercli import WeatherPipeline, WeatherReport, __version__
+from weathercli.decorators import log_calls
+from weathercli.factories import (
+    create_celsius_to_fahrenheit, create_pressure_normalizer,
+    create_rainfall_filter,
+)
+from weathercli.fileio import load_data, save_data, write_log
+from weathercli.types import Transformer, WeatherData
+
+
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    """Разбирает и проверяет параметры запуска."""
+    parser = argparse.ArgumentParser(
+        description="Weather CLI: обработка данных метеостанции (Closure_4)",
+        epilog=("Примеры:\n"
+                "  python main.py -i data/input.txt --to-fahrenheit -v\n"
+                "  python main.py -i data/input.txt --min-mm 5\n"
+                "  python main.py -i data/input.txt -m analyze "
+                "--reference 760"),
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    parser.add_argument("--input", "-i", type=str, required=True,
+                        help="путь к TXT-файлу: по одному числу на строку")
+    parser.add_argument("--output", "-o", type=str, default="data/output.txt",
+                        help="путь результата (по умолчанию data/output.txt)")
+    parser.add_argument("--mode", "-m", choices=("process", "analyze"),
+                        default="process", help="режим: process или analyze")
+    parser.add_argument("--verbose", "-v", action="store_true",
+                        help="показывать промежуточные результаты")
+    parser.add_argument("--to-fahrenheit", action="store_true",
+                        help="перевести температуры из Цельсия в Фаренгейт")
+    parser.add_argument("--min-mm", type=float, default=None,
+                        help="минимальное количество осадков в миллиметрах")
+    parser.add_argument("--reference", type=float, default=None,
+                        help="эталон для нормализации давления")
+    args = parser.parse_args(argv)
+    for name in ("min_mm", "reference"):
+        value = getattr(args, name)
+        if value is not None and not math.isfinite(value):
+            parser.error(f"--{name.replace('_', '-')} должно быть конечным")
+    if args.min_mm is not None and args.min_mm < 0:
+        parser.error("--min-mm должно быть >= 0")
+    return args
+
+
+def build_transformers(args: argparse.Namespace) -> list[Transformer]:
+    """Собирает преобразователи из фабрик ЛР 8."""
+    transformers = []
+    if args.to_fahrenheit:
+        transformers.append(create_celsius_to_fahrenheit())
+    if args.min_mm is not None:
+        transformers.append(create_rainfall_filter(args.min_mm))
+    if args.reference is not None:
+        transformers.append(create_pressure_normalizer(args.reference))
+    write_log(f"Подготовлено преобразователей: {len(transformers)}")
+    if not transformers:
+        message = "Преобразователи не заданы: данные возвращаются без изменений"
+        print(f"Предупреждение: {message}")
+        write_log(message, "WARNING")
+    return transformers
+
+
+def log_step(name: str, size: int) -> None:
+    """Записывает результат шага конвейера в журнал."""
+    write_log(f"Применён преобразователь {name}; значений: {size}")
+
+
+def mode_process(data: WeatherData, args: argparse.Namespace) -> WeatherData:
+    """Запускает метеорологический конвейер."""
+    return WeatherPipeline(build_transformers(args), verbose=args.verbose,
+                           on_step=log_step).process(data)
+
+
+def mode_analyze(data: WeatherData, args: argparse.Namespace) -> WeatherData:
+    """Применяет преобразователи через WeatherReport и выводит историю."""
+    report = WeatherReport(data)
+    for transformer in build_transformers(args):
+        applied = log_calls(transformer) if args.verbose else transformer
+        report(applied)
+        log_step(transformer.__name__, len(report))
+    print(report)
+    print(f"История: {report.history()}")
+    print(f"Количество значений: {len(report)}")
+    return report.data
+
+
+def fail(message: str, code: int) -> int:
+    """Сообщает об ошибке и возвращает установленный код выхода."""
+    print(f"Ошибка: {message}", file=sys.stderr)
+    write_log(message, "ERROR")
+    write_log(f"Завершение с кодом {code}")
+    return code
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Связывает CLI, чтение, обработку и запись результата."""
+    args = parse_args(argv)
+    write_log(f"Запуск Weather CLI {__version__}")
+    write_log(f"Аргументы: {vars(args)}")
+    input_path = Path(args.input)
+    output_path = Path(args.output)
+    try:
+        data = load_data(input_path)
+    except (ValueError, UnicodeError) as error:
+        return fail(f"Неверный формат файла {input_path}: {error}", 3)
+    except OSError as error:
+        return fail(f"Не удалось прочитать {input_path}: {error}", 1)
+    write_log(f"Загружен файл {input_path}; значений: {len(data)}")
+    if not data:
+        print("Предупреждение: входные данные пусты")
+        write_log("Входные данные пусты", "WARNING")
+    handler = mode_process if args.mode == "process" else mode_analyze
+    result = handler(data, args)
+    try:
+        save_data(output_path, result)
+    except OSError as error:
+        return fail(f"Не удалось записать {output_path}: {error}", 2)
+    write_log(f"Сохранён файл {output_path}; значений: {len(result)}")
+    print(f"Сохранено значений: {len(result)}. Файл: {output_path}")
+    write_log("Завершение с кодом 0")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
