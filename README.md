@@ -183,9 +183,7 @@ python -m unittest discover tests -v
 Публичный GitHub-репозиторий:
 https://github.com/glukozaalina1-cloud/weather-cli
 
-В истории Git сохранены не менее шести атомарных коммитов в формате
-Conventional Commits и две ветки `feature/*`, слитые в `main` через
-`git merge --no-ff`.
+В истории Git сохранены не менее шести атомарных коммитов в формате Conventional Commits и две ветки `feature/*`, слитые в `main` через `git merge --no-ff`.
 
 Для проверки истории разработки выполните:
 
