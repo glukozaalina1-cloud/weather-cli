@@ -107,10 +107,13 @@ python main.py -i data/input.txt -o <tmp>/protected/output.txt
 
 ## История Git
 
-* c063c54 docs: add usage reference and verification report
-* a73cd4f refactor: align weather interface with PEP 8
+В истории проекта присутствуют осмысленные коммиты, две feature-ветки и два слияния через `git merge --no-ff`.
 
 ```text
+* 0682378 Update REPORT.md
+* 517abea Update README.md
+* 826eb7c Update README.md
+* c063c54 docs: add usage reference and verification report
 * a73cd4f refactor: align weather interface with PEP 8
 *   6a5eda2 feat: merge command line interface and file handling
 |\  
