@@ -152,50 +152,59 @@ python main.py -i data/input.txt -o <tmp>/protected/output.txt
 
 ## История Git
 
-В истории проекта присутствуют осмысленные коммиты, две feature-ветки и слияния через `git merge --no-ff`.
+История проверена по актуальному удалённому репозиторию GitHub (ветка `main`). Ниже приведены последние коммиты основной ветки до текущего обновления этого отчёта:
 
 ```text
-* b97e941 (HEAD -> main, origin/main, origin/HEAD) docs: refresh report Git history
-* 9ef24ed docs: update latest main commit reference
-* 5c2b66a docs: update project documentation
-*   65329f7 Merge remote-tracking branch 'origin/main'
-|\\
-| *   0ebde70 merge: integrate remote documentation updates
-| |\\
-| | * e5ee4a3 Update REPORT.md
-| | * 0682378 Update REPORT.md
-| | * 517abea Update README.md
-| | * b88ea0b Update REPORT.md
-| | * 826eb7c Update README.md
-* | | 258c878 fix: align package imports and source-tree execution
-* | |   ef81252 merge: integrate remote documentation updates
-|\\ \\
-| |/ /
-|/| |
-| * | 69ba139 docs: improve README examples
-| * | 36c19c5 docs: expand lab report details
-| * | 9fb8562 Update README.md
-| * | 3cb1e98 docs: add lab report documentation
-| |/
-* / 96f383f docs: finalize lab documentation
-|/
-* c063c54 docs: add usage reference and verification report
-* a73cd4f refactor: align weather interface with PEP 8
-*   6a5eda2 feat: merge command line interface and file handling
-|\\
-| * 43e80e2 (origin/feature/cli) chore: add sample readings and CLI demonstration commands
-| * 08ea80e feat: add process and analyze CLI modes with error exit codes
-| * 108bfd2 feat: add validated TXT input and append-only application log
-|/
-*   8be26fd refactor: merge modular weather implementation
-|\\
-| * 843ef44 (origin/feature/refactoring) test: add smoke tests for all four Closure_4 components
-| * 6cb3976 refactor: organize Closure_4 components into modular package
-|/
-* e353898 chore: initialize project with gitignore and license
+1f500fa docs: update report with Windows verification results
+adcc3c0 docs: correct git graph formatting
+1e6a77f docs: link current main branch history
+809efd5 docs: update report with clean clone verification
+b97e941 docs: refresh report Git history
+9ef24ed docs: update latest main commit reference
+5c2b66a docs: update project documentation
+65329f7 Merge remote-tracking branch 'origin/main'
+258c878 fix: align package imports and source-tree execution
+ef81252 merge: integrate remote documentation updates
+69ba139 docs: improve README examples
+36c19c5 docs: expand lab report details
+9fb8562 Update README.md
+3cb1e98 docs: add lab report documentation
+2c77452 docs: add README usage instructions
+0ebde70 merge: integrate remote documentation updates
+e5ee4a3 Update REPORT.md
+96f383f docs: finalize lab documentation
+0682378 Update REPORT.md
+517abea Update README.md
+b88ea0b Update REPORT.md
+826eb7c Update README.md
+c063c54 docs: add usage reference and verification report
+a73cd4f refactor: align weather interface with PEP 8
+6a5eda2 feat: merge command line interface and file handling
+8be26fd refactor: merge modular weather implementation
+43e80e2 chore: add sample readings and CLI demonstration commands
+e353898 chore: initialize project with gitignore and license
+843ef44 test: add smoke tests for all four Closure_4 components
+08ea80e feat: add process and analyze CLI modes with error exit codes
+6cb3976 refactor: organize Closure_4 components into modular package
+108bfd2 feat: add validated TXT input and append-only application log
 ```
 
-В истории есть старые сообщения `Update README.md`, `Update REPORT.md`, `fix:` и merge-сообщения, которые не полностью соответствуют Conventional Commits. История сохранена без переписывания; замечание зафиксировано для итоговой оценки требования к сообщениям коммитов.
+В истории подтверждены две рабочие ветки:
+- `feature/refactoring` — коммиты `6cb3976` и `843ef44`; изменения вошли в `main` через merge-коммит `8be26fd`.
+- `feature/cli` — коммиты `108bfd2`, `08ea80e` и `43e80e2`; изменения вошли в `main` через merge-коммит `6a5eda2`.
+
+Далее работа продолжалась в `main`; также в истории есть merge-коммиты `ef81252`, `0ebde70` и `65329f7`. Сравнение обеих feature-веток с `main` показывает, что у них нет уникальных коммитов, отсутствующих в основной ветке (`ahead_by = 0`).
+
+В истории остались несколько ранних сообщений `Update README.md` и `Update REPORT.md`, а также merge-сообщения. Это не мешает работе Git и не влияет на код, но не все старые сообщения оформлены по Conventional Commits. Историю не переписывали, чтобы сохранить последовательность разработки.
+
+Для просмотра полной актуальной истории непосредственно в Git можно выполнить:
+
+```bash
+git branch -avv
+git log --graph --oneline --decorate --all
+```
+
+После публикации этого обновления отчёта появится новый коммит с самим обновлением документации; поэтому команды выше показывают наиболее актуальную историю без необходимости вручную поддерживать в отчёте изменяющуюся строку `HEAD`.
 
 ## Публикация
 
