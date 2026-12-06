@@ -110,25 +110,44 @@ python main.py -i data/input.txt -o <tmp>/protected/output.txt
 В истории проекта присутствуют осмысленные коммиты, две feature-ветки и два слияния через `git merge --no-ff`.
 
 ```text
-Актуальная история main (сверху — новые коммиты):
-5c2b66a docs: update project documentation
-65329f7 Merge remote-tracking branch 'origin/main'
-258c878 fix: align package imports and source-tree execution
-0ebde70 merge: integrate remote documentation updates
-69ba139 docs: improve README examples
-36c19c5 docs: expand lab report details
-9fb8562 Update README.md
-3cb1e98 docs: add lab report documentation
-2c77452 docs: add README usage instructions
-96f383f docs: finalize lab documentation
-
-Feature-ветки:
-43e80e2 chore: add sample readings and CLI demonstration commands (feature/cli)
-843ef44 test: add smoke tests for all four Closure_4 components (feature/refactoring)
-
-Слияния feature-веток в main:
-6a5eda2 feat: merge command line interface and file handling
-8be26fd refactor: merge modular weather implementation
+* b97e941 (HEAD -> main, origin/main, origin/HEAD) docs: refresh report Git history
+* 9ef24ed docs: update latest main commit reference
+* 5c2b66a docs: update project documentation
+*   65329f7 Merge remote-tracking branch 'origin/main'
+|\\
+| *   0ebde70 merge: integrate remote documentation updates
+| |\\
+| | * e5ee4a3 Update REPORT.md
+| | * 0682378 Update REPORT.md
+| | * 517abea Update README.md
+| | * b88ea0b Update REPORT.md
+| | * 826eb7c Update README.md
+* | | 258c878 fix: align package imports and source-tree execution
+* | |   ef81252 merge: integrate remote documentation updates
+|\\ \\ \\
+| |/ /
+|/| |
+| * | 69ba139 docs: improve README examples
+| * | 36c19c5 docs: expand lab report details
+| * | 9fb8562 Update README.md
+| * | 3cb1e98 docs: add lab report documentation
+| |/
+* / 96f383f docs: finalize lab documentation
+|/
+* c063c54 docs: add usage reference and verification report
+* a73cd4f refactor: align weather interface with PEP 8
+*   6a5eda2 feat: merge command line interface and file handling
+|\\
+| * 43e80e2 (origin/feature/cli) chore: add sample readings and CLI demonstration commands
+| * 08ea80e feat: add process and analyze CLI modes with error exit codes
+| * 108bfd2 feat: add validated TXT input and append-only application log
+|/
+*   8be26fd refactor: merge modular weather implementation
+|\\
+| * 843ef44 (origin/feature/refactoring) test: add smoke tests for all four Closure_4 components
+| * 6cb3976 refactor: organize Closure_4 components into modular package
+|/
+* e353898 chore: initialize project with gitignore and license
 ```
 
 ## Публикация
@@ -139,7 +158,7 @@ Feature-ветки:
 
 Основная ветка проекта — `main`. Актуальная версия опубликована на GitHub. В истории Git присутствуют ветки `feature/refactoring` и `feature/cli`, изменения из которых интегрированы в `main` посредством `git merge`.
 
-Последний опубликованный коммит основной ветки на момент обновления документации: `5c2b66a`.
+Актуальный указатель на последний коммит основной ветки всегда доступен на GitHub: https://github.com/glukozaalina1-cloud/weather-cli/commits/main. Приведённый выше вывод Git — снимок истории на момент проверки.
 
 Для просмотра истории разработки можно выполнить:
 
@@ -147,3 +166,33 @@ Feature-ветки:
 git branch -avv
 git log --graph --oneline --all
 ```
+
+## Финальная проверка чистого клона
+
+Проверка выполнена в отдельной папке после клонирования публичного репозитория. Использовался Python 3.11.9; установка сторонних runtime-зависимостей не потребовалась.
+
+Команды и результаты:
+
+```text
+python main.py -i data/input.txt
+Предупреждение: Преобразователи не заданы: данные возвращаются без изменений
+Сохранено значений: 9. Файл: data\\output.txt
+
+python -m unittest discover tests -v
+Ran 12 tests in 0.004s
+OK
+
+python main.py --help
+Справка CLI отображена корректно; все аргументы и примеры запуска присутствуют.
+
+python main.py -i data/input.txt -m analyze --reference 760
+WeatherReport: 9 значений [-770.0, -760.0, -757.5, -755.0, -750.0]
+История: ['pressure_normalizer']
+Количество значений: 9
+Сохранено значений: 9. Файл: data\\output.txt
+
+python main.py -i data/input.txt --to-fahrenheit
+Сохранено значений: 9. Файл: data\\output.txt
+```
+
+Все 12 автоматических тестов пройдены; базовый запуск, справка, режим analyze и запуск с аргументом преобразования температуры завершились без ошибок.
