@@ -107,9 +107,13 @@ python main.py -i data/input.txt -o <tmp>/protected/output.txt
 
 ## История Git
 
-Снимок перед коммитом документации; две ветки `feature/*` слиты в `main` через `git merge --no-ff`.
+В истории проекта присутствуют осмысленные коммиты, две feature-ветки и два слияния через `git merge --no-ff`.
 
 ```text
+* 0682378 Update REPORT.md
+* 517abea Update README.md
+* 826eb7c Update README.md
+* c063c54 docs: add usage reference and verification report
 * a73cd4f refactor: align weather interface with PEP 8
 *   6a5eda2 feat: merge command line interface and file handling
 |\  
@@ -127,4 +131,12 @@ python main.py -i data/input.txt -o <tmp>/protected/output.txt
 
 ## Публикация
 
-Публичный GitHub-репозиторий не создан. Команды для `git push` приведены в README.md. После публикации добавить ссылку в README.md и сдать её преподавателю.
+Проект опубликован в публичном GitHub-репозитории:
+
+https://github.com/glukozaalina1-cloud/weather-cli
+
+Код загружен командой git push.
+Основная ветка: main.
+
+В истории Git присутствуют два слияния feature-веток:
+feature/refactoring и feature/cli.
