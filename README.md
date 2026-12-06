@@ -38,12 +38,26 @@ weather-cli/
 │   ├── __init__.py
 │   ├── types.py
 │   ├── fileio.py
-│   ├── factories/transformers.py
-│   ├── decorators/tools.py
-│   ├── analyzers/analyzer.py
-│   └── pipeline/processor.py
+│   ├── factories/
+│   │   ├── __init__.py
+│   │   └── transformers.py
+│   ├── decorators/
+│   │   ├── __init__.py
+│   │   └── tools.py
+│   ├── analyzers/
+│   │   ├── __init__.py
+│   │   └── analyzer.py
+│   └── pipeline/
+│       ├── __init__.py
+│       └── processor.py
 ├── tests/
-└── examples/demo_usage.sh
+│   ├── __init__.py
+│   ├── test_factories.py
+│   ├── test_decorators.py
+│   ├── test_analyzers.py
+│   └── test_pipeline.py
+└── examples/
+    └── demo_usage.sh
 ```
 
 В каждом подпакете есть `__init__.py` с публичным реэкспортом и `__all__`.
@@ -76,7 +90,7 @@ python -m pip install -e .
 
 ## 5. Примеры запуска
 
-Команды выполняются из корня проекта после установки:
+Команды выполняются из корня проекта. Скрипт CLI и тесты поддерживают запуск из исходного дерева; editable-установка нужна для использования пакета как установленного модуля:
 
 ```bash
 # Справка
@@ -144,7 +158,7 @@ python main.py -i data/input.txt --min-mm 5 --reference 760 -v
 
 ## 8. Тестирование
 
-Из корня проекта после установки выполните:
+Из корня проекта выполните (предварительная установка пакета не требуется):
 
 ```bash
 python -m unittest discover tests -v
@@ -167,17 +181,15 @@ python -m unittest discover tests -v
 Группа: **ИТ-3**.
 
 Публичный GitHub-репозиторий:
-[https://github.com/glukozaalina1-cloud/weather-cli](https://github.com/glukozaalina1-cloud/weather-cli)
+https://github.com/glukozaalina1-cloud/weather-cli
 
-Проект опубликован в публичном репозитории GitHub.
-Основная ветка: main.
+В истории Git сохранены не менее шести атомарных коммитов в формате
+Conventional Commits и две ветки `feature/*`, слитые в `main` через
+`git merge --no-ff`.
 
-В истории Git присутствуют две feature-ветки:
-feature/refactoring и feature/cli.
-Обе ветки слиты в main с помощью git merge --no-ff.
-
-Для проверки истории разработки:
+Для проверки истории разработки выполните:
 
 ```bash
+git branch -avv
 git log --graph --oneline --all
 ```

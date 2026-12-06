@@ -1,1 +1,1 @@
-"""Дымовые тесты Weather CLI."""
+"""Тесты Weather CLI."""

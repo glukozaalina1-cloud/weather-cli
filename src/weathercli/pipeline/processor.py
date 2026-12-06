@@ -2,7 +2,7 @@
 
 from collections.abc import Callable, Iterable, Iterator
 
-from ..types import Transformer, WeatherData
+from weathercli.types import Transformer, WeatherData
 
 
 class WeatherPipeline:

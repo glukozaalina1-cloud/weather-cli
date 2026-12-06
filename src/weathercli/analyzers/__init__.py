@@ -1,6 +1,6 @@
 """Публичный API подпакета analyzers."""
 
-from .analyzer import (
+from weathercli.analyzers.analyzer import (
     WeatherReport,
 )
 

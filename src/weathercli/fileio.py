@@ -5,7 +5,7 @@ import math
 from pathlib import Path
 import sys
 
-from .types import WeatherData
+from weathercli.types import WeatherData
 
 
 def load_data(path: Path) -> WeatherData:

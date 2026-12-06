@@ -5,6 +5,11 @@ import math
 from pathlib import Path
 import sys
 
+# Поддержка запуска из исходного дерева без предварительной установки пакета.
+_SRC_DIR = Path(__file__).resolve().parent / "src"
+if str(_SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(_SRC_DIR))
+
 from weathercli import WeatherPipeline, WeatherReport, __version__
 from weathercli.decorators import log_calls
 from weathercli.factories import (

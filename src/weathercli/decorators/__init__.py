@@ -1,6 +1,6 @@
 """Публичный API подпакета decorators."""
 
-from .tools import (
+from weathercli.decorators.tools import (
     log_calls,
     count_calls,
     retry,

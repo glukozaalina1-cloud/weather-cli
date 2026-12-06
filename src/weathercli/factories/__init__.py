@@ -1,6 +1,6 @@
 """Публичный API подпакета factories."""
 
-from .transformers import (
+from weathercli.factories.transformers import (
     create_celsius_to_fahrenheit,
     create_rainfall_filter,
     create_pressure_normalizer,

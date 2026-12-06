@@ -2,7 +2,7 @@
 
 from collections.abc import Iterable
 
-from ..types import Transformer, WeatherData
+from weathercli.types import Transformer, WeatherData
 
 
 def create_celsius_to_fahrenheit() -> Transformer:

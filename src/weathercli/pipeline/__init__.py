@@ -1,6 +1,6 @@
 """Публичный API подпакета pipeline."""
 
-from .processor import (
+from weathercli.pipeline.processor import (
     WeatherPipeline,
 )
 

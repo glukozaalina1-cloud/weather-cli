@@ -1,6 +1,6 @@
 """Отчёт о погоде с историей преобразований."""
 
-from ..types import Transformer, WeatherData
+from weathercli.types import Transformer, WeatherData
 
 
 class WeatherReport:
