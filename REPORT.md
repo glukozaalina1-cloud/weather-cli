@@ -127,4 +127,12 @@ python main.py -i data/input.txt -o <tmp>/protected/output.txt
 
 ## Публикация
 
-Публичный GitHub-репозиторий не создан. Команды для `git push` приведены в README.md. После публикации добавить ссылку в README.md и сдать её преподавателю.
+Проект опубликован в публичном GitHub-репозитории:
+
+https://github.com/glukozaalina1-cloud/weather-cli
+
+Код загружен командой git push.
+Основная ветка: main.
+
+В истории Git присутствуют два слияния feature-веток:
+feature/refactoring и feature/cli.
