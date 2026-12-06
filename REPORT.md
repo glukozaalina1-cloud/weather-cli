@@ -114,9 +114,9 @@ python main.py -i data/input.txt -o <tmp>/protected/output.txt
 * 9ef24ed docs: update latest main commit reference
 * 5c2b66a docs: update project documentation
 *   65329f7 Merge remote-tracking branch 'origin/main'
-|\\
+|\
 | *   0ebde70 merge: integrate remote documentation updates
-| |\\
+| |\
 | | * e5ee4a3 Update REPORT.md
 | | * 0682378 Update REPORT.md
 | | * 517abea Update README.md
@@ -124,7 +124,7 @@ python main.py -i data/input.txt -o <tmp>/protected/output.txt
 | | * 826eb7c Update README.md
 * | | 258c878 fix: align package imports and source-tree execution
 * | |   ef81252 merge: integrate remote documentation updates
-|\\ \\ \\
+|\ \ \
 | |/ /
 |/| |
 | * | 69ba139 docs: improve README examples
@@ -137,13 +137,13 @@ python main.py -i data/input.txt -o <tmp>/protected/output.txt
 * c063c54 docs: add usage reference and verification report
 * a73cd4f refactor: align weather interface with PEP 8
 *   6a5eda2 feat: merge command line interface and file handling
-|\\
+|\
 | * 43e80e2 (origin/feature/cli) chore: add sample readings and CLI demonstration commands
 | * 08ea80e feat: add process and analyze CLI modes with error exit codes
 | * 108bfd2 feat: add validated TXT input and append-only application log
 |/
 *   8be26fd refactor: merge modular weather implementation
-|\\
+|\
 | * 843ef44 (origin/feature/refactoring) test: add smoke tests for all four Closure_4 components
 | * 6cb3976 refactor: organize Closure_4 components into modular package
 |/
@@ -176,7 +176,7 @@ git log --graph --oneline --all
 ```text
 python main.py -i data/input.txt
 Предупреждение: Преобразователи не заданы: данные возвращаются без изменений
-Сохранено значений: 9. Файл: data\\output.txt
+Сохранено значений: 9. Файл: data\output.txt
 
 python -m unittest discover tests -v
 Ran 12 tests in 0.004s
@@ -189,10 +189,10 @@ python main.py -i data/input.txt -m analyze --reference 760
 WeatherReport: 9 значений [-770.0, -760.0, -757.5, -755.0, -750.0]
 История: ['pressure_normalizer']
 Количество значений: 9
-Сохранено значений: 9. Файл: data\\output.txt
+Сохранено значений: 9. Файл: data\output.txt
 
 python main.py -i data/input.txt --to-fahrenheit
-Сохранено значений: 9. Файл: data\\output.txt
+Сохранено значений: 9. Файл: data\output.txt
 ```
 
 Все 12 автоматических тестов пройдены; базовый запуск, справка, режим analyze и запуск с аргументом преобразования температуры завершились без ошибок.
