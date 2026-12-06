@@ -142,21 +142,16 @@ python -m unittest discover tests -v
 
 Автор: Зиганшина Алина.
 Группа: ИТ-3.
-Ссылка на публичный репозиторий: https://github.com/glukozaalina1-cloud/weather-cli.
 
-Архив содержит `.git` с коммитами и двумя слитыми ветками `feature/*`.
-После распаковки заполнить ФИО, группу и ссылку выше, создать пустой публичный
-репозиторий `weather-cli` на GitHub и выполнить команды, подставив свои данные:
+Публичный GitHub-репозиторий:
+https://github.com/glukozaalina1-cloud/weather-cli
 
-```bash
-git config user.name "Имя Фамилия"
-git config user.email "your-email@example.com"
-git add README.md
-git commit -m "docs: add author details and public repository link"
-git remote add origin https://github.com/USERNAME/weather-cli.git
-git push -u origin main
-git push origin feature/refactoring feature/cli
+Проект опубликован в публичном репозитории GitHub.
+Основная ветка: main.
+
+В истории Git присутствуют две feature-ветки:
+feature/refactoring и feature/cli.
+Обе ветки слиты в main с помощью git merge --no-ff.
+
+Для проверки истории разработки:
 git log --graph --oneline --all
-```
-
-На занятии показать `--help`, оба режима, специфичные аргументы и два ошибочных запуска.
