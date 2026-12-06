@@ -135,9 +135,13 @@ python main.py -i data/input.txt -o <tmp>/protected/output.txt
 
 [https://github.com/glukozaalina1-cloud/weather-cli](https://github.com/glukozaalina1-cloud/weather-cli)
 
-Основная ветка — `main`. В истории Git присутствуют ветки
-`feature/refactoring` и `feature/cli`; обе слиты в `main` через
-`git merge --no-ff`.
+Основная ветка проекта — `main`. Актуальная версия опубликована на GitHub. В истории Git присутствуют ветки `feature/refactoring` и `feature/cli`, изменения из которых интегрированы в `main` посредством `git merge`.
 
-Перед сдачей следует убедиться, что исправленная версия проекта опубликована
-на GitHub и что страница репозитория открывается.
+Последний опубликованный коммит основной ветки: `65329f7`.
+
+Для просмотра истории разработки можно выполнить:
+
+```bash
+git branch -avv
+git log --graph --oneline --all
+```

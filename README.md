@@ -180,12 +180,15 @@ python -m unittest discover tests -v
 
 Группа: **ИТ-3**.
 
-Публичный GitHub-репозиторий:
-https://github.com/glukozaalina1-cloud/weather-cli
+Публичный репозиторий проекта:
 
-В истории Git сохранены не менее шести атомарных коммитов в формате Conventional Commits и две ветки `feature/*`, слитые в `main` через `git merge --no-ff`.
+[https://github.com/glukozaalina1-cloud/weather-cli](https://github.com/glukozaalina1-cloud/weather-cli)
 
-Для проверки истории разработки выполните:
+Основная ветка проекта — `main`. Актуальная версия опубликована на GitHub. В истории Git присутствуют ветки `feature/refactoring` и `feature/cli`, изменения из которых интегрированы в `main` посредством `git merge`.
+
+Последний опубликованный коммит основной ветки: `65329f7`.
+
+Для просмотра истории разработки можно выполнить:
 
 ```bash
 git branch -avv
