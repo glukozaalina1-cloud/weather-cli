@@ -107,7 +107,8 @@ python main.py -i data/input.txt -o <tmp>/protected/output.txt
 
 ## История Git
 
-Снимок перед коммитом документации; две ветки `feature/*` слиты в `main` через `git merge --no-ff`.
+* c063c54 docs: add usage reference and verification report
+* a73cd4f refactor: align weather interface with PEP 8
 
 ```text
 * a73cd4f refactor: align weather interface with PEP 8
