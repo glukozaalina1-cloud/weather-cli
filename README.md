@@ -162,20 +162,22 @@ python -m unittest discover tests -v
 
 ## 10. Автор и публикация
 
-Автор: **указать ФИО**.
+Автор: **Зиганшина Алина**.
 
-Группа: **указать группу**.
+Группа: **ИТ-3**.
 
-Публичный GitHub-репозиторий: **добавить ссылку после публикации**.
+Публичный GitHub-репозиторий:
+[https://github.com/glukozaalina1-cloud/weather-cli](https://github.com/glukozaalina1-cloud/weather-cli)
 
-В архиве сохранена Git-история: не менее шести коммитов в формате
-Conventional Commits и две слитые ветки `feature/*`. Для публикации создайте
-пустой публичный репозиторий на GitHub, затем из корня проекта выполните
-(подставьте URL своего репозитория):
+Проект опубликован в публичном репозитории GitHub.
+Основная ветка: main.
+
+В истории Git присутствуют две feature-ветки:
+feature/refactoring и feature/cli.
+Обе ветки слиты в main с помощью git merge --no-ff.
+
+Для проверки истории разработки:
 
 ```bash
-git remote add origin https://github.com/USERNAME/weather-cli.git
-git push -u origin main
-git push origin feature/refactoring feature/cli
 git log --graph --oneline --all
 ```
