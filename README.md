@@ -38,6 +38,7 @@ weather-cli/
 │   ├── __init__.py
 │   ├── types.py
 │   ├── fileio.py
+│   ├── logger.py
 │   ├── factories/
 │   │   ├── __init__.py
 │   │   └── transformers.py
@@ -109,10 +110,11 @@ python main.py -i data/input.txt --to-fahrenheit
 python main.py -i data/input.txt --min-mm 5 --reference 760 -v
 ```
 
-Поддерживаются два режима из трёх предложенных в задании. `process` применяет
-преобразователи через `WeatherPipeline` и сохраняет результат. `analyze`
-применяет их через `WeatherReport`, выводит историю операций и количество
-значений, затем сохраняет результат. Порядок преобразований при совместном
+Поддерживаются три режима. `process` применяет преобразователи через
+`WeatherPipeline` и сохраняет результат. `analyze` применяет их через
+`WeatherReport`, выводит историю операций и количество значений. `stats`
+применяет преобразователи через `WeatherPipeline` и выводит количество,
+минимум, максимум, среднее и медиану. Результат каждого режима сохраняется. Порядок преобразований при совместном
 указании аргументов: Фаренгейт, фильтр осадков, нормализация давления.
 Преобразования применяются к одному списку чисел в соответствии с логикой
 фабрик исходной ЛР № 8.
@@ -142,7 +144,7 @@ python main.py -i data/input.txt --min-mm 5 --reference 760 -v
 | --- | --- | --- | --- |
 | `--input`, `-i` | `str` | обязателен | Путь к входному TXT-файлу |
 | `--output`, `-o` | `str` | `data/output.txt` | Путь для сохранения результата |
-| `--mode`, `-m` | `choices` | `process` | Режим: `process` или `analyze` |
+| `--mode`, `-m` | `choices` | `process` | Режим: `process`, `analyze` или `stats` |
 | `--verbose`, `-v` | флаг | `False` | Выводить промежуточные результаты |
 | `--to-fahrenheit` | флаг | `False` | Перевести температуру из Цельсия в Фаренгейт |
 | `--min-mm` | `float` | `None` | Оставить значения не ниже порога осадков |
@@ -170,7 +172,7 @@ python -m unittest discover tests -v
 ## 9. Журнал и отчёт
 
 Журнал работы дописывается в `data/app.log`. Строки содержат временную метку,
-уровень (`INFO`, `WARNING`, `ERROR`) и сообщение. В `REPORT.md` приведены
+уровень (`DEBUG`, `INFO`, `WARNING`, `ERROR`) и сообщение. В `REPORT.md` приведены
 результаты тестов, проверки CLI, негативные сценарии с кодами выхода, пример
 журнала и граф истории Git.
 
@@ -218,8 +220,17 @@ git log --graph --oneline --all
 
 Для анализа производительности использовались инструменты `cProfile`, `pstats` и `timeit`.
 
-- `cProfile` применялся для сбора статистики выполнения режимов `process` и `analyze`.
+- `cProfile` применяется для сбора статистики выполнения режимов `process`, `analyze` и `stats`.
 - `pstats` использовался для вывода пяти функций с наибольшим накопленным временем выполнения.
 - `timeit` применялся для измерения времени выполнения отдельных операций и запуска CLI.
 
-Режим `stats` в текущей версии приложения не реализован.
+Для профилирования всех режимов используйте команды ниже:
+
+```powershell
+py -m cProfile -s cumulative main.py --input data/input.txt --mode process
+py -m cProfile -s cumulative main.py --input data/input.txt --mode analyze
+py -m cProfile -s cumulative main.py --input data/input.txt --mode stats
+py -m timeit -n 5 -r 3 -s "import subprocess,sys" "subprocess.run([sys.executable,'main.py','--input','data/input.txt','--mode','stats'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=True)"
+```
+
+Для сохранения профиля используйте `py -m cProfile -o stats.prof main.py --input data/input.txt --mode stats`, затем выведите топ функций командой `py -c "import pstats; pstats.Stats('stats.prof').strip_dirs().sort_stats('cumulative').print_stats(5)"`.
