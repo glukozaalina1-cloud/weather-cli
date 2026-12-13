@@ -3,6 +3,7 @@
 import argparse
 import logging
 import math
+import statistics
 from pathlib import Path
 import sys
 
@@ -45,8 +46,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="путь результата (по умолчанию data/output.txt)",
     )
     parser.add_argument(
-        "--mode", "-m", choices=("process", "analyze"),
-        default="process", help="режим: process или analyze",
+        "--mode", "-m", choices=("process", "analyze", "stats"),
+        default="process", help="режим: process, analyze или stats",
     )
     parser.add_argument(
         "--verbose", "-v", action="store_true",
@@ -127,6 +128,28 @@ def mode_analyze(data: WeatherData, args: argparse.Namespace) -> WeatherData:
 
     return report.data
 
+def mode_stats(data: WeatherData, args: argparse.Namespace) -> WeatherData:
+    """Обрабатывает данные и выводит основные статистические показатели."""
+    pipeline = WeatherPipeline(
+        build_transformers(args),
+        verbose=args.verbose,
+        on_step=log_step,
+    )
+    result = pipeline.process(data)
+
+    if not result:
+        logger.warning("Статистика не рассчитана: нет данных")
+        return result
+
+    logger.info("Статистика:")
+    logger.info("Количество значений: %s", len(result))
+    logger.info("Минимум: %s", min(result))
+    logger.info("Максимум: %s", max(result))
+    logger.info("Среднее: %s", statistics.mean(result))
+    logger.info("Медиана: %s", statistics.median(result))
+    return result
+
+
 def fail(message: str, code: int) -> int:
     """Сообщает об ошибке и возвращает установленный код выхода."""
     logger.error(message)
@@ -157,7 +180,7 @@ def main(argv: list[str] | None = None) -> int:
     if not data:
         logger.warning("Входные данные пусты")
 
-    handler = mode_process if args.mode == "process" else mode_analyze
+    handler = {"process": mode_process, "analyze": mode_analyze, "stats": mode_stats}[args.mode]
     result = handler(data, args)
 
     try:
