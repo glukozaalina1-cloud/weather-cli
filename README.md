@@ -181,24 +181,57 @@ python -m unittest discover tests -v
 все 14 тестов завершились успешно. Ручные проверки CLI и негативных сценариев
 приведены в `REPORT.md`.
 
-## 9. Логирование, отладка и профилирование
+## 9. Логирование
 
 В приложении используется стандартный модуль Python `logging`. Логи
 выводятся в консоль и сохраняются в `data/app.log`; файл открывается в
-режиме дозаписи. Поддерживаются уровни DEBUG, INFO, WARNING и ERROR.
-Параметр `--verbose` включает сообщения DEBUG в консоли. Диагностические
-сообщения декоратора `log_calls` и конвейера также передаются в логгер.
+режиме дозаписи `a` с кодировкой UTF-8. Поддерживаются уровни DEBUG,
+INFO, WARNING и ERROR. Без `--verbose` в консоль выводятся INFO и более
+важные сообщения; с `--verbose` — DEBUG и более важные сообщения.
+Файловый обработчик записывает DEBUG и более важные сообщения.
 
-Для отладки использовался отладчик Visual Studio Code: breakpoints,
-Step Over, Step Into и просмотр переменных. В учебном скрипте
-`bag_dlya_closure_4.py` обнаружены и исправлены семь ошибок; подробная
-таблица приведена в `REPORT.md`.
+Запуск:
 
-Для профилирования применялись `cProfile`, `pstats` и `timeit`.
-Результаты измерений режимов `process`, `analyze` и `stats` приведены
+```powershell
+py main.py -i data/input.txt
+py main.py -i data/input.txt --verbose
+Get-Content data/app.log -Tail 20 -Encoding UTF8
+```
+
+## 10. Отладка
+
+Для повторения отладки откройте `bag_dlya_closure_4.py` в Visual Studio
+Code, поставьте точки останова в функциях с ошибочной логикой и запустите
+файл через Run and Debug (F5). Используйте Step Over (F10), Step Into
+(F11) и панели Variables/Watch для проверки аргументов и промежуточных
+значений. В учебном скрипте обнаружены и исправлены семь ошибок;
+таблица с симптомами, точками наблюдения и исправлениями приведена
 в `REPORT.md`.
 
-## 10. Автор и публикация
+## 11. Профилирование
+
+Профилирование выполнялось на исправленном проекте с помощью
+`cProfile`, `pstats` и `timeit`.
+
+Сохранение профилей и просмотр топ-5 функций:
+
+```powershell
+py -m cProfile -o process.prof main.py -i data/input.txt --mode process
+py -m cProfile -o analyze.prof main.py -i data/input.txt --mode analyze
+py -m cProfile -o stats.prof main.py -i data/input.txt --mode stats
+py -c "import pstats; pstats.Stats('stats.prof').strip_dirs().sort_stats('cumulative').print_stats(5)"
+```
+
+Примеры измерений отдельных операций через `timeit`:
+
+```powershell
+$env:PYTHONPATH="$PWD\src"
+py -m timeit -n 1000 -r 3 -s "from weathercli.factories.transformers import create_celsius_to_fahrenheit; data=[-10.0,0.0,2.5,5.0,10.0,15.0,20.0,25.0,30.0]; convert=create_celsius_to_fahrenheit()" "convert(data)"
+```
+
+Результаты и сравнение трёх режимов приведены в `REPORT.md`.
+
+## 12. Автор и публикация
 
 Автор: **Зиганшина Алина**.
 
