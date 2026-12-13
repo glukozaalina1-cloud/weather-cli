@@ -1,9 +1,11 @@
 """Последовательный конвейер обработки погодных данных."""
 
+import logging
 from collections.abc import Callable, Iterable, Iterator
 
 from weathercli.types import Transformer, WeatherData
 
+logger = logging.getLogger("weathercli")
 
 class WeatherPipeline:
     """Применяет преобразователи, выводит шаги и уведомляет журнал."""
@@ -20,13 +22,20 @@ class WeatherPipeline:
 
     def process(self, data: WeatherData) -> WeatherData:
         """Применяет преобразователи последовательно и возвращает результат."""
-        current = data
+        current = list(data)
+
         for transformer in self._transformers:
             current = transformer(current)
-            if self._verbose:
-                print(f"[STEP] {transformer.__name__}: {current}")
+
+            logger.debug(
+                "Шаг '%s': %s",
+                transformer.__name__,
+                current,
+            )
+
             if self._on_step is not None:
                 self._on_step(transformer.__name__, len(current))
+
         return current
 
     def __len__(self) -> int:

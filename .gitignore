@@ -9,3 +9,5 @@ build/
 dist/
 data/output*
 data/app.log
+*.prof
+*.out

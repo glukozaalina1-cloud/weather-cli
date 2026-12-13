@@ -1,6 +1,5 @@
 """Проверки декораторов и метаданных."""
 
-# Позволяет запускать unittest из корня без предварительной установки пакета.
 from pathlib import Path
 import sys
 
@@ -8,13 +7,9 @@ _SRC_DIR = Path(__file__).resolve().parents[1] / "src"
 if str(_SRC_DIR) not in sys.path:
     sys.path.insert(0, str(_SRC_DIR))
 
-
-from contextlib import redirect_stdout
-from io import StringIO
 import unittest
 
 from weathercli.decorators import count_calls, log_calls, retry
-
 
 class TestDecorators(unittest.TestCase):
     """Декораторы задания 2."""
@@ -25,11 +20,11 @@ class TestDecorators(unittest.TestCase):
             """Сумма."""
             return a + b
 
-        output = StringIO()
-        with redirect_stdout(output):
+        with self.assertLogs("weathercli", level="DEBUG") as output:
             self.assertEqual(add(2, b=3), 5)
-        self.assertIn("add", output.getvalue())
-        self.assertIn("Результат: 5", output.getvalue())
+
+        self.assertIn("add", output.output[0])
+        self.assertIn("Результат: 5", output.output[1])
         self.assertEqual(add.__name__, "add")
         self.assertEqual(add.__doc__, "Сумма.")
 
@@ -45,6 +40,7 @@ class TestDecorators(unittest.TestCase):
         first()
         first()
         second()
+
         self.assertEqual(first.call_count, 2)
         self.assertEqual(second.call_count, 1)
         self.assertEqual(first.__name__, "first")
@@ -64,7 +60,12 @@ class TestDecorators(unittest.TestCase):
         self.assertEqual(unstable(), "ok")
         self.assertEqual(attempts, 3)
         self.assertEqual(unstable.__name__, "unstable")
-        errors = [ValueError("1"), ValueError("2"), ValueError("3")]
+
+        errors = [
+            ValueError("1"),
+            ValueError("2"),
+            ValueError("3"),
+        ]
 
         @retry(times=3)
         def failing() -> None:
@@ -72,7 +73,12 @@ class TestDecorators(unittest.TestCase):
             raise errors.pop(0)
 
         last_error = errors[-1]
+
         with self.assertRaises(ValueError) as caught:
             failing()
+
         self.assertIs(caught.exception, last_error)
         self.assertEqual(errors, [])
+
+if __name__ == "__main__":
+    unittest.main()
