@@ -36,7 +36,9 @@ class TestStatsMode(unittest.TestCase):
             result = main.mode_stats([], args)
 
         self.assertEqual(result, [])
-        self.assertIn("Статистика не рассчитана", output.output[0])
+        self.assertTrue(
+            any("Статистика не рассчитана" in message for message in output.output)
+        )
 
 
 if __name__ == "__main__":
