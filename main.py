@@ -51,7 +51,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     )
     parser.add_argument(
         "--verbose", "-v", action="store_true",
-        help="показывать промежуточные результаты",
+        help="включить подробные сообщения DEBUG в консоль",
     )
     parser.add_argument(
         "--to-fahrenheit", action="store_true",
